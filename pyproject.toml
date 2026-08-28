@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentid"
+version = "0.1.0"
+description = "Decentralized identity identifiers for AI agents (did:agent)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "peteyhuang" }]
+requires-python = ">=3.10"
+dependencies = [
+  "cryptography>=42.0.0",
+  "base58>=2.1.1",
+]
+
+[project.scripts]
+agentid = "cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentid*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
